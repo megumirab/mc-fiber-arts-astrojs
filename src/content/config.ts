@@ -8,9 +8,11 @@ const products = defineCollection({
       coverImage: image(),
       displayName: z.string(),
       description: z.string().optional(),
+      orderUrl: z.string().url().optional(),
       gallery: z.array(z.object({
         name: z.string(),
         image: image(),
+        alt: z.string().optional(),
         description: z.string().optional()
       })).optional()
     })

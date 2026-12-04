@@ -12,30 +12,26 @@ const products = await getCollection('products');
 	<main>
 		<section id="header">
 			<div class="flex-container">
-				<img src={logo.src} width="100" height="75" alt="logo">
+				<img src={logo.src} width="100" height="75" alt="MC Fiber Arts logo">
 				<h1>MC Fiber Arts</h1>
 				<p>Welcome to MC Fiber Arts! I create custom crochet items, including marketbags, various products for the kitchen such as scrubbies, potholders, and much more. If you have a specific request or idea in mind, feel free to reach out!</p>
 
 			</div>
 		</section>
 		<section id="slideshow">
-			<div class="grid-container">
+			<div class="product-grid">
 					{
 						products.map((item) => (
-							<div class="image-container">
-								<a href={`/products/${item.id}`}>
-								<Image 
+							<a class="product-card" href={`/products/${item.id}`}>
+								<Image
 									src={item.data.coverImage}
-									alt={item.data.displayName}
+									alt=""
 									format="avif"
-									width={250}
-									class="grid-child"
+									width={400}
+									class="product-image"
 								/>
-								</a>
-								<div class="text-center">
-									<strong class="font-normal">{item.data.displayName}</strong>
-								</div>
-							</div>
+								<span class="product-name">{item.data.displayName}</span>
+							</a>
 						))
 					}
 			</div>
@@ -50,40 +46,52 @@ const products = await getCollection('products');
 
 <style>
 	#container {
-		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
-		height: 100%;
+		min-height: 100vh;
 		text-align: center;
 	}
 
 	main {
-		height: 100%;
-		display: grid;
-		justify-content: center;
+		width: min(72rem, calc(100% - 2rem));
+		margin-inline: auto;
+		padding: 1.5rem 0 2rem;
 	}
 
 	#header {
-		display: flex;
-		align-items: start;
-		flex-direction: column;
-		justify-content: center;
-		padding: 16px;
+		padding: clamp(1rem, 4vw, 2rem) 0;
+	}
+
+	.flex-container {
+		display: grid;
+		justify-items: center;
+		gap: 0.75rem;
+		max-width: 48rem;
+		margin-inline: auto;
+	}
+
+	.flex-container p {
+		margin: 0;
+		line-height: 1.6;
 	}
 
 	h1 {
-		font-size: 22px;
-		margin-top: 0.25em;
+		font-size: clamp(1.75rem, 5vw, 2.25rem);
+		margin: 0;
 	}
 
 	#links {
 		display: flex;
-		gap: 16px;
+		flex-direction: column;
+		gap: 0.75rem;
 		justify-content: center;
+		margin-top: 1.5rem;
 	}
 
 	#links a {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		padding: 10px 12px;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0.7rem 1rem;
 		color: #111827;
 		text-decoration: none;
 		transition: color 0.2s;
@@ -96,21 +104,54 @@ const products = await getCollection('products');
 			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
 			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
 		border-radius: 10px;
-		height: 40px;
 	}
 
-	.grid-container {
+	.product-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 20px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(0.75rem, 2vw, 1.25rem);
 	}
 
-	.image-container {
-            text-align: center; 
-            margin: 20px;
+	.product-card {
+		display: grid;
+		align-content: start;
+		gap: 0.75rem;
+		min-width: 0;
+		padding: 0.75rem;
+		color: #17211a;
+		text-decoration: none;
+		background: rgba(255, 255, 255, 0.82);
+		border-radius: 0.75rem;
+		transition: box-shadow 0.2s, transform 0.2s;
 	}
-	.image-container img {
-		max-width: 100%; 
+
+	.product-card:hover {
+		box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+		transform: translateY(-2px);
+	}
+
+	.product-image {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
 		height: auto;
+		object-fit: contain;
+		border-radius: 0.5rem;
+	}
+
+	.product-name {
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	@media (min-width: 42rem) {
+		.product-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		#links {
+			flex-direction: row;
+			flex-wrap: wrap;
+		}
 	}
 </style>
